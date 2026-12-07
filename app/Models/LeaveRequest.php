@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Concerns\RecordsAudit;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class LeaveRequest extends Model
+{
+    use RecordsAudit;
+
+    protected $fillable = [
+        'employee_id', 'leave_type_id', 'starts_on', 'ends_on', 'days', 'reason', 'status',
+        'decided_by', 'decided_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'starts_on' => 'date',
+            'ends_on' => 'date',
+            'days' => 'decimal:1',
+            'decided_at' => 'datetime',
+        ];
+    }
+
+    public function employee(): BelongsTo
+    {
+        return $this->belongsTo(Employee::class);
+    }
+
+    public function type(): BelongsTo
+    {
+        return $this->belongsTo(LeaveType::class, 'leave_type_id');
+    }
+
+    public function decider(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'decided_by');
+    }
+}

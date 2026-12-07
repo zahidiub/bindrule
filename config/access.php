@@ -1,0 +1,147 @@
+<?php
+
+return [
+
+    'permissions' => [
+        'dashboard.view' => 'View a role-appropriate dashboard',
+        'clients.view' => 'View the client directory',
+        'clients.view_sensitive' => 'View identity and tax identifiers',
+        'clients.create' => 'Register clients',
+        'clients.update' => 'Update client profiles',
+        'clients.deactivate' => 'Deactivate client profiles',
+        'leads.view' => 'View enquiries and leads',
+        'leads.manage' => 'Create and update leads',
+        'cases.view_all' => 'View every service case',
+        'cases.view_assigned' => 'View assigned service cases',
+        'cases.view_workpapers' => 'View tax workpapers and confidential case documents',
+        'cases.create' => 'Open service cases',
+        'cases.update' => 'Update case details',
+        'cases.assign' => 'Assign case owner, preparer and reviewer',
+        'cases.prepare' => 'Prepare assigned cases',
+        'cases.review' => 'Technically review cases',
+        'cases.close' => 'Complete or reopen cases',
+        'cases.cancel' => 'Cancel cases',
+        'tasks.view' => 'View tasks',
+        'tasks.manage' => 'Create and update tasks',
+        'documents.upload' => 'Upload documents',
+        'documents.download' => 'Download documents subject to classification',
+        'services.view' => 'View the service catalogue',
+        'services.manage' => 'Maintain services, fees and checklists',
+        'discounts.request' => 'Request a client discount',
+        'discounts.approve' => 'Decide discount requests within authority',
+        'discounts.view' => 'View discount history',
+        'billing.view' => 'View invoices and receipts',
+        'billing.invoice' => 'Issue invoices',
+        'billing.receive' => 'Record collections',
+        'billing.refund' => 'Record credit notes and refunds',
+        'attribution.view_own' => 'View own service credit',
+        'attribution.view_all' => 'View firm-wide service credit',
+        'attribution.manage' => 'Propose service-credit allocations',
+        'attribution.finalize' => 'Finalize service credit',
+        'attribution.adjust' => 'Adjust finalized service credit with a reason',
+        'employees.view' => 'View employee directory',
+        'employees.manage' => 'Maintain employee records',
+        'hr.attendance' => 'Record attendance',
+        'hr.leave' => 'Manage leave',
+        'hr.confidential' => 'View confidential HR matters',
+        'hr.offboard' => 'Offboard employees and disable access',
+        'finance.view' => 'View cashbook and expenses',
+        'finance.manage' => 'Record cashbook entries',
+        'expenses.submit' => 'Submit expense claims',
+        'expenses.approve' => 'Approve expense claims',
+        'reports.management' => 'View the management report',
+        'reports.operations' => 'View the operations report',
+        'reports.tax' => 'View the tax team report',
+        'reports.finance' => 'View the finance report',
+        'reports.hr' => 'View the HR report',
+        'reports.export' => 'Export reports',
+        'audit.view' => 'View the audit log',
+        'users.manage' => 'Provision user accounts and roles',
+        'settings.manage' => 'Maintain office settings and approval thresholds',
+        'performance.view_own' => 'View own performance',
+        'performance.view_team' => 'View team performance',
+        'performance.finalize' => 'Finalize performance reviews',
+    ],
+
+    'roles' => [
+        'managing_partner' => [
+            'name' => 'Managing Partner',
+            'permissions' => '*',
+        ],
+        'operations_manager' => [
+            'name' => 'Operations Manager',
+            'permissions' => [
+                'dashboard.view', 'clients.view', 'clients.view_sensitive', 'clients.create', 'clients.update', 'clients.deactivate',
+                'leads.view', 'leads.manage', 'cases.view_all', 'cases.view_workpapers', 'cases.create', 'cases.update', 'cases.assign',
+                'cases.close', 'cases.cancel', 'tasks.view', 'tasks.manage', 'documents.upload', 'documents.download', 'services.view',
+                'discounts.request', 'discounts.approve', 'discounts.view', 'billing.view', 'attribution.view_all', 'attribution.manage',
+                'attribution.finalize', 'employees.view', 'expenses.approve', 'reports.operations', 'reports.management', 'reports.export',
+                'performance.view_own', 'performance.view_team', 'performance.finalize',
+            ],
+        ],
+        'tax_lead' => [
+            'name' => 'Tax Services Lead',
+            'permissions' => [
+                'dashboard.view', 'clients.view', 'clients.view_sensitive', 'clients.create', 'clients.update',
+                'leads.view', 'cases.view_all', 'cases.view_workpapers', 'cases.create', 'cases.update', 'cases.assign',
+                'cases.prepare', 'cases.review', 'cases.close', 'cases.cancel', 'tasks.view', 'tasks.manage',
+                'documents.upload', 'documents.download', 'services.view', 'services.manage', 'discounts.request',
+                'discounts.approve', 'discounts.view', 'attribution.view_own', 'attribution.view_all', 'attribution.manage',
+                'attribution.finalize', 'reports.tax', 'reports.operations', 'performance.view_own', 'performance.view_team',
+            ],
+        ],
+        'tax_consultant' => [
+            'name' => 'Tax Consultant',
+            'permissions' => [
+                'dashboard.view', 'clients.view', 'clients.view_sensitive', 'clients.create', 'clients.update',
+                'cases.view_assigned', 'cases.view_workpapers', 'cases.create', 'cases.update', 'cases.prepare',
+                'tasks.view', 'tasks.manage', 'documents.upload', 'documents.download', 'services.view',
+                'discounts.request', 'discounts.view', 'attribution.view_own', 'performance.view_own', 'expenses.submit',
+            ],
+        ],
+        'tax_preparer' => [
+            'name' => 'Tax Associate / Preparer',
+            'permissions' => [
+                'dashboard.view', 'clients.view', 'cases.view_assigned', 'cases.view_workpapers', 'cases.prepare',
+                'tasks.view', 'tasks.manage', 'documents.upload', 'documents.download', 'services.view',
+                'attribution.view_own', 'performance.view_own', 'expenses.submit',
+            ],
+        ],
+        'client_service' => [
+            'name' => 'Client Service Officer',
+            'permissions' => [
+                'dashboard.view', 'clients.view', 'clients.create', 'clients.update', 'leads.view', 'leads.manage',
+                'cases.view_assigned', 'cases.create', 'tasks.view', 'tasks.manage', 'documents.upload', 'documents.download',
+                'services.view', 'discounts.request', 'discounts.view', 'attribution.view_own', 'performance.view_own', 'expenses.submit',
+            ],
+        ],
+        'hr_officer' => [
+            'name' => 'HR & Administration Officer',
+            'permissions' => [
+                'dashboard.view', 'employees.view', 'employees.manage', 'hr.attendance', 'hr.leave', 'hr.confidential',
+                'hr.offboard', 'users.manage', 'reports.hr', 'performance.view_own', 'performance.view_team', 'performance.finalize',
+            ],
+        ],
+        'finance_officer' => [
+            'name' => 'Finance & Accounts Officer',
+            'permissions' => [
+                'dashboard.view', 'clients.view', 'cases.view_all', 'discounts.view', 'billing.view', 'billing.invoice',
+                'billing.receive', 'billing.refund', 'finance.view', 'finance.manage', 'expenses.approve',
+                'reports.finance', 'reports.export', 'attribution.view_all', 'performance.view_own',
+            ],
+        ],
+        'marketing' => [
+            'name' => 'Marketing & Business Development',
+            'permissions' => [
+                'dashboard.view', 'leads.view', 'leads.manage', 'clients.view', 'clients.create', 'performance.view_own',
+            ],
+        ],
+        'it_admin' => [
+            'name' => 'IT / System Administrator',
+            'permissions' => [
+                'dashboard.view', 'users.manage', 'settings.manage', 'audit.view', 'employees.view',
+            ],
+        ],
+    ],
+
+];

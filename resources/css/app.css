@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #1b242c;
+    --color-paper: #f3efe6;
+    --color-card: #fbf8f2;
+    --color-line: #e4d9c8;
+    --color-copper: #8d3b2a;
+    --color-moss: #1f6b4a;
+}
+
+@layer components {
+    .panel { @apply rounded-lg border border-line bg-card p-4 shadow-sm; }
+    .label { @apply block text-sm font-medium text-ink; }
+    .input { @apply mt-1 w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink; }
+    .btn { @apply inline-flex items-center justify-center rounded-md bg-copper px-3 py-2 text-sm font-medium text-white; }
+    .btn-quiet { @apply inline-flex items-center justify-center rounded-md border border-line bg-white px-3 py-2 text-sm text-ink; }
+    .table { @apply w-full text-left text-sm; }
+    .table th { @apply border-b border-line px-3 py-2 font-medium text-ink/70; }
+    .table td { @apply border-b border-line px-3 py-2 align-top; }
+}
